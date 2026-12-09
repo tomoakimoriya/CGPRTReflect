@@ -8,9 +8,9 @@ import { ShootRay } from "../@types/ShootRay";
 import rtScene from "./scenes/scene4";
 
 export class RaytraceManager {
-    private bgcolor: THREE.Color;
-    private pointlight: PointLight;
-    private shapes: BaseShape[];
+    private bgcolor!: THREE.Color;
+    private pointlight!: PointLight;
+    private shapes!: BaseShape[];
 
     public static readonly MAX_DEPTH = 5;
 
@@ -47,7 +47,7 @@ export class RaytraceManager {
     }
 
     private shootRay: ShootRay = (e: THREE.Vector3, v: THREE.Vector3, currentDepth: number) => {
-        const nearest = { shape: <BaseShape>undefined, t: Number.MAX_VALUE }
+        const nearest = { shape: <BaseShape><unknown>undefined, t: Number.MAX_VALUE }
         for (let i = 0; i < this.shapes.length; i++) {
             const tmpt = this.shapes[i].calcT(e, v);
             if (tmpt > 0 && (tmpt < nearest.t)) {
@@ -94,8 +94,9 @@ export class RaytraceManager {
             }
         }
 
-
-        context.putImageData(img, 0, 0);
+        if (context !== null) {
+            context.putImageData(img, 0, 0);
+        }
         return canvas;
     }
 }
